@@ -5,246 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faceless YouTube Planner 🎬</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            min-height: 100vh;
-            color: #fff;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .tagline {
-            color: #888;
-            font-size: 1.1rem;
-        }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .card h2 {
-            font-size: 1.3rem;
-            margin-bottom: 16px;
-            color: #feca57;
-        }
-        
-        .btn {
-            background: linear-gradient(135deg, #ff6b6b, #feca57);
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            color: #1a1a2e;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(254, 202, 87, 0.3);
-        }
-        
-        .btn-secondary {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-        }
-        
-        textarea {
-            width: 100%;
-            height: 120px;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 8px;
-            color: #fff;
-            padding: 12px;
-            font-size: 1rem;
-            resize: vertical;
-            margin-bottom: 12px;
-        }
-        
-        textarea:focus {
-            outline: none;
-            border-color: #feca57;
-        }
-        
-        .result-box {
-            background: rgba(0,0,0,0.3);
-            border-radius: 8px;
-            padding: 16px;
-            margin-top: 12px;
-            min-height: 80px;
-            border-left: 4px solid #feca57;
-        }
-        
-        .result-box h4 {
-            color: #48dbfb;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .idea-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-        
-        .tag {
-            background: rgba(72, 219, 251, 0.2);
-            color: #48dbfb;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .tag:hover {
-            background: rgba(72, 219, 251, 0.4);
-        }
-        
-        .schedule-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-        }
-        
-        .schedule-table th,
-        .schedule-table td {
-            padding: 10px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .schedule-table th {
-            color: #888;
-            font-weight: 600;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-        }
-        
-        .status {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        
-        .status-planned { background: rgba(255,107,107,0.2); color: #ff6b6b; }
-        .status-filming { background: rgba(254,202,87,0.2); color: #feca57; }
-        .status-editing { background: rgba(72,219,251,0.2); color: #48dbfb; }
-        .status-posted { background: rgba(46,213,115,0.2); color: #2ed573; }
-        
-        select, input[type="text"], input[type="date"] {
-            width: 100%;
-            padding: 10px;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 1rem;
-            margin-bottom: 12px;
-        }
-        
-        select:focus, input:focus {
-            outline: none;
-            border-color: #feca57;
-        }
-        
-        .affiliate-links {
-            background: rgba(255,107,107,0.1);
-            border: 1px solid rgba(255,107,107,0.3);
-            border-radius: 8px;
-            padding: 16px;
-            margin-top: 16px;
-        }
-        
-        .affiliate-links h4 {
-            color: #ff6b6b;
-            margin-bottom: 10px;
-        }
-        
-        .affiliate-links ul {
-            list-style: none;
-        }
-        
-        .affiliate-links li {
-            padding: 6px 0;
-            color: #ccc;
-        }
-        
-        .affiliate-links li::before {
-            content: "→ ";
-            color: #feca57;
-        }
-        
-        .stats {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .stat {
-            background: rgba(255,255,255,0.05);
-            padding: 16px 24px;
-            border-radius: 12px;
-            text-align: center;
-        }
-        
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #feca57;
-        }
-        
-        .stat-label {
-            color: #888;
-            font-size: 0.9rem;
-        }
-        
-        @media (max-width: 768px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; color: #fff; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .tagline { color: #888; font-size: 1.1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; border: 1px solid rgba(255,255,255,0.1); }
+        .card h2 { font-size: 1.3rem; margin-bottom: 16px; color: #feca57; }
+        .btn { background: linear-gradient(135deg, #ff6b6b, #feca57); border: none; padding: 12px 24px; border-radius: 8px; color: #1a1a2e; font-weight: bold; cursor: pointer; font-size: 1rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(254, 202, 87, 0.3); }
+        .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+        .btn-small { padding: 8px 16px; font-size: 0.9rem; }
+        textarea { width: 100%; height: 120px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; padding: 12px; font-size: 1rem; resize: vertical; margin-bottom: 12px; }
+        textarea:focus, input:focus, select:focus { outline: none; border-color: #feca57; }
+        .result-box { background: rgba(0,0,0,0.3); border-radius: 8px; padding: 16px; margin-top: 12px; min-height: 80px; border-left: 4px solid #feca57; }
+        .result-box h4 { color: #48dbfb; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .idea-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { background: rgba(72, 219, 251, 0.2); color: #48dbfb; padding: 6px 14px; border-radius: 20px; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; }
+        .tag:hover { background: rgba(72, 219, 251, 0.4); }
+        .difficulty-tag { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-left: 8px; }
+        .diff-easy { background: rgba(46,213,115,0.2); color: #2ed573; }
+        .diff-medium { background: rgba(254,202,87,0.2); color: #feca57; }
+        .diff-hard { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .schedule-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .schedule-table th, .schedule-table td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .schedule-table th { color: #888; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+        select, input[type="text"], input[type="date"] { width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-size: 1rem; margin-bottom: 12px; }
+        select option { background: #1a1a2e; }
+        .stats { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+        .stat { background: rgba(255,255,255,0.05); padding: 16px 24px; border-radius: 12px; text-align: center; flex: 1; min-width: 100px; }
+        .stat-value { font-size: 2rem; font-weight: bold; color: #feca57; }
+        .stat-label { color: #888; font-size: 0.9rem; }
+        .export-import { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+        .thumbnail-item { background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .thumbnail-item:hover { border-color: #feca57; }
+        .thumbnail-item h5 { color: #48dbfb; margin-bottom: 8px; font-size: 0.9rem; }
+        .thumbnail-item p { font-size: 0.8rem; color: #aaa; line-height: 1.4; }
+        .audio-entry { background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px; margin-bottom: 10px; border-left: 3px solid #ff6b6b; }
+        .batch-day { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+        .batch-day h5 { color: #48dbfb; margin-bottom: 8px; font-size: 0.9rem; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: #1a1a2e; border-radius: 16px; padding: 24px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); }
+        .modal-content h3 { color: #feca57; margin-bottom: 16px; }
+        .modal-close { float: right; background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -253,24 +61,18 @@
             <h1>🎬 Faceless YouTube Planner</h1>
             <p class="tagline">Plan, create, and monetize your music education content</p>
         </header>
-        
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-value" id="totalIdeas">0</div>
-                <div class="stat-label">Video Ideas</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="plannedCount">0</div>
-                <div class="stat-label">Planned</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="postedCount">0</div>
-                <div class="stat-label">Posted</div>
-            </div>
+        <div class="export-import">
+            <button class="btn btn-small btn-secondary" onclick="exportJSON()">📤 Export Schedule</button>
+            <button class="btn btn-small btn-secondary" onclick="document.getElementById('importFile').click()">📥 Import Schedule</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
         </div>
-        
+        <div class="stats">
+            <div class="stat"><div class="stat-value" id="totalIdeas">0</div><div class="stat-label">Video Ideas</div></div>
+            <div class="stat"><div class="stat-value" id="plannedCount">0</div><div class="stat-label">Planned</div></div>
+            <div class="stat"><div class="stat-value" id="postedCount">0</div><div class="stat-label">Posted</div></div>
+            <div class="stat"><div class="stat-value" id="weekCount">0</div><div class="stat-label">This Week</div></div>
+        </div>
         <div class="grid">
-            <!-- Video Idea Generator -->
             <div class="card">
                 <h2>💡 Generate Video Ideas</h2>
                 <select id="category">
@@ -280,27 +82,25 @@
                     <option value="tips">Quick Tips</option>
                     <option value="history">History & Story</option>
                     <option value="jam">Play Along</option>
+                    <option value="calligraphy">Calligraphy/Handlettering</option>
+                    <option value="projects">DIY Projects</option>
                 </select>
                 <button class="btn" onclick="generateIdea()">Generate Idea</button>
-                <div class="result-box" id="ideaResult">
+                <div class="result-box">
                     <h4>Your Idea</h4>
                     <p id="ideaText">Click generate to get a video idea!</p>
                     <div class="idea-tags" id="ideaTags"></div>
                 </div>
             </div>
-            
-            <!-- Script Generator -->
             <div class="card">
                 <h2>✍️ Script Generator</h2>
                 <textarea id="videoTopic" placeholder="Enter your video topic or idea..."></textarea>
                 <button class="btn" onclick="generateScript()">Generate Script</button>
-                <div class="result-box" id="scriptResult">
+                <div class="result-box">
                     <h4>Your Script</h4>
                     <p id="scriptText">Get a rough script with hooks and captions!</p>
                 </div>
             </div>
-            
-            <!-- Content Planner -->
             <div class="card">
                 <h2>📅 Plan Your Video</h2>
                 <input type="text" id="videoTitle" placeholder="Video title...">
@@ -312,128 +112,96 @@
                 <input type="date" id="targetDate">
                 <button class="btn" onclick="addToSchedule()">Add to Schedule</button>
             </div>
-            
-            <!-- Schedule -->
             <div class="card">
                 <h2>📆 Content Schedule</h2>
                 <table class="schedule-table">
-                    <thead>
-                        <tr>
-                            <th>Video</th>
-                            <th>Type</th>
-                            <th>Status</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody id="scheduleBody">
-                        <!-- Populated by JS -->
-                    </tbody>
+                    <thead><tr><th>Video</th><th>Type</th><th>Status</th><th>Date</th></tr></thead>
+                    <tbody id="scheduleBody"></tbody>
                 </table>
             </div>
-        </div>
-        
-        <!-- Affiliate Links Section -->
-        <div class="card">
-            <h2>💰 Monetization - Affiliate Links</h2>
-            <p style="color: #888; margin-bottom: 16px;">Best affiliate products for old time music content:</p>
-            <div class="grid">
-                <div class="affiliate-links">
-                    <h4>🎸 Guitar/Fiddle Gear</h4>
-                    <ul>
-                        <li>Strings - D'Addario, Martin (8% commission)</li>
-                        <li>Picks - Fender, Dunlop (10%)</li>
-                        <li>Cases - Gator, SKB (5%)</li>
-                        <li>Tuners - Snark, Peterson (12%)</li>
-                    </ul>
+            <div class="card">
+                <h2>🖼️ Thumbnail Suggestions</h2>
+                <div class="thumbnail-grid">
+                    <div class="thumbnail-item"><h5>📝 Text Overlay</h5><p>Big bold text: "SECRET", "3 TIPS", "GAME CHANGER"</p></div>
+                    <div class="thumbnail-item"><h5>🎨 Color Pop</h5><p>Neon on dark, high contrast arrows pointing to subject</p></div>
+                    <div class="thumbnail-item"><h5>🎵 Sound Wave</h5><p>Audio waveform visual as background element</p></div>
+                    <div class="thumbnail-item"><h5>✋ Hand Close-up</h5><p>Extreme close-up of hands playing/creating</p></div>
+                    <div class="thumbnail-item"><h5>🔴 Rec Icon</h5><p>Red "REC" circle in corner adds urgency</p></div>
+                    <div class="thumbnail-item"><h5>❓ Question</h5><p>Big question mark + intrigued expression</p></div>
+                    <div class="thumbnail-item"><h5>⚡ Speed Lines</h5><p>Motion blur / speed lines for energy</p></div>
+                    <div class="thumbnail-item"><h5>🔢 Number</h5><p>Big number: "5 SECRETS", "#1 TIP"</p></div>
                 </div>
-                <div class="affiliate-links">
-                    <h4>📹 Video Equipment</h4>
-                    <ul>
-                        <li>Ring Lights - Amazon Basics (10%)</li>
-                        <li>Phone Mounts - UBeesize (15%)</li>
-                        <li>Microphones - Blue Yeti (10%)</li>
-                        <li>SD Cards - SanDisk (5%)</li>
-                    </ul>
+            </div>
+            <div class="card">
+                <h2>🎵 Trending Audio Tracker</h2>
+                <div class="audio-entry">
+                    <input type="text" id="audioName" placeholder="Sound name / source...">
+                    <input type="text" id="audioSource" placeholder="TikTok / Reels / YouTube...">
+                    <input type="date" id="audioDate">
+                    <button class="btn btn-small" onclick="addAudio()">Add Sound</button>
                 </div>
-                <div class="affiliate-links">
-                    <h4>🎓 Online Learning</h4>
-                    <ul>
-                        <li>Skillshare (30% for 1st year)</li>
-                        <li>MasterClass (15%)</li>
-                        <li>JustinGuitar (20%)</li>
+                <div id="audioList"></div>
+            </div>
+            <div class="card">
+                <h2>📑 Batch Weekly Planner</h2>
+                <button class="btn btn-small" onclick="openBatchModal()">+ Plan Full Week</button>
+                <div id="weekPreview"></div>
+            </div>
+            <div class="card">
+                <h2>💰 Monetization - Affiliate Links</h2>
+                <p style="color: #888; margin-bottom: 16px;">Best affiliate products for old time music content:</p>
+                <div style="background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.3); border-radius: 8px; padding: 16px;">
+                    <h4 style="color: #ff6b6b; margin-bottom: 10px;">🎸 Guitar/Fiddle Gear</h4>
+                    <ul style="list-style: none; color: #ccc;">
+                        <li>→ Strings - D'Addario, Martin (8% commission)</li>
+                        <li>→ Picks - Fender, Dunlop (10%)</li>
+                        <li>→ Cases - Gator, SKB (5%)</li>
+                        <li>→ Tuners - Snark, Peterson (12%)</li>
                     </ul>
                 </div>
             </div>
         </div>
-        
-        <div style="text-align: center; margin-top: 30px; color: #666;">
-            <p>🎯 Goal: Post 3x/week for maximum growth</p>
+    </div>
+    <div class="modal" id="batchModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBatchModal()">×</button>
+            <h3>📅 Plan Your Week</h3>
+            <p style="color:#888; margin-bottom:16px;">Add up to 7 videos for the week:</p>
+            <div id="batchInputs"></div>
+            <button class="btn" onclick="addBatchWeek()" style="margin-top:16px;">Add All to Schedule</button>
         </div>
     </div>
-    
     <script>
-        // Data for idea generation
         const techniqueIdeas = [
-            "How to do a proper cross-stroke",
-            "Fingering secrets for smooth transitions",
-            "The truth about bowing technique",
-            "Mastering the drone string",
-            "Left hand position tips",
-            "Building speed without sacrificing tone"
+            {text:"How to do a proper cross-stroke", diff:"medium"}, {text:"Fingering secrets for smooth transitions", diff:"easy"}, {text:"The truth about bowing technique", diff:"medium"}, {text:"Mastering the drone string", diff:"hard"}, {text:"Left hand position tips for better tone", diff:"easy"}, {text:"Building speed without sacrificing tone", diff:"medium"}, {text:"Right hand anchor techniques", diff:"medium"}, {text:"String crossing made easy", diff:"easy"}, {text:"Position shifting secrets", diff:"hard"}, {text:"Tone production fundamentals", diff:"easy"}, {text:"The metronome practice method", diff:"easy"}, {text:"Syncopation explained simply", diff:"medium"}, {text:"Creating smooth bow changes", diff:"medium"}, {text:"Fingering patterns that work", diff:"easy"}, {text:"Double stops made approachable", diff:"hard"}, {text:"The roll technique deep dive", diff:"hard"}, {text:"Thumb technique fundamentals", diff:"medium"}, {text:"Finger independence exercises", diff:"medium"}, {text:"Vibrato basics for beginners", diff:"easy"}, {text:"Dynamics and expression", diff:"hard"}, {text:"Slur exercises for flexibility", diff:"medium"}, {text:"Pick technique compared to fingerstyle", diff:"medium"}
         ];
-        
         const tuneIdeas = [
-            "Learn 'Old Joe Clark' in 60 seconds",
-            "The secret to playing 'Soldier's Joy'",
-            "Easy backup guitar for fiddle tunes",
-            "Play 'Red Clay' with me",
-            "Learn this classic in 3 easy parts"
+            {text:"Learn 'Old Joe Clark' in 60 seconds", diff:"easy"}, {text:"The secret to playing 'Soldier's Joy'", diff:"medium"}, {text:"Easy backup guitar for fiddle tunes", diff:"easy"}, {text:"Play 'Red Clay' with me", diff:"medium"}, {text:"Learn this classic in 3 easy parts", diff:"medium"}, {text:"Mastering ' Arkansas Traveler'", diff:"hard"}, {text:"Play 'Bill Monroe' in G", diff:"medium"}, {text:"Easy D tune for beginners", diff:"easy"}, {text:"Learn 'Cripple Creek' properly", diff:"easy"}, {text:"The melody of 'Angeline the Baker'", diff:"medium"}, {text:"Backup secrets for 'Whiskey Before Breakfast'", diff:"hard"}, {text:"Play 'Saint Anne's Reel'", diff:"hard"}, {text:"Easy waltz time tune", diff:"easy"}, {text:"Up-tempo breakdown mastery", diff:"hard"}, {text:"Learn 'Turkey in the Straw'", diff:"easy"}, {text:"The key of A made simple", diff:"easy"}, {text:"Play 'Black Mountain Rag'", diff:"medium"}, {text:"Common chord progressions in old time", diff:"medium"}, {text:"The key change trick", diff:"hard"}, {text:"Play 'Fireball Mail' note by note", diff:"hard"}, {text:"Learn 'Sally Ann' in 5 minutes", diff:"easy"}, {text:"Mastering cross picking", diff:"hard"}
         ];
-        
         const gearIdeas = [
-            "Best budget guitar under $200",
-            "Strings that changed my playing",
-            "The tuner I use every day",
-            "Pick thickness matters - here's why"
+            {text:"Best budget guitar under $200", diff:"easy"}, {text:"Strings that changed my playing", diff:"easy"}, {text:"The tuner I use every day", diff:"easy"}, {text:"Pick thickness matters - here's why", diff:"easy"}, {text:"Acoustic vs electric for recording", diff:"medium"}, {text:"Best reverb pedal for fingerstyle", diff:"medium"}, {text:"My recording setup on a budget", diff:"medium"}, {text:"Capo comparison - which is best?", diff:"medium"}, {text:"String gauge guide for beginners", diff:"easy"}, {text:"Humidification tips for acoustic guitars", diff:"easy"}, {text:"The best clip-on tuners reviewed", diff:"easy"}, {text:"Amplification options for acoustic", diff:"medium"}, {text:"Strap vs sitting - which is better?", diff:"easy"}, {text:"Intonation troubleshooting guide", diff:"hard"}, {text:"Bridge pin secrets revealed", diff:"medium"}
         ];
-        
         const tipsIdeas = [
-            "Practice this one thing daily",
-            "The 10-minute warm-up that works",
-            "How to jam with others",
-            "Read music or by ear?",
-            "This mistake will ruin your tone"
+            {text:"Practice this one thing daily", diff:"easy"}, {text:"The 10-minute warm-up that works", diff:"easy"}, {text:"How to jam with others", diff:"medium"}, {text:"Read music or by ear?", diff:"easy"}, {text:"This mistake will ruin your tone", diff:"easy"}, {text:"The 80/20 practice rule", diff:"easy"}, {text:"How to tune by ear", diff:"medium"}, {text:"Memorizing tunes faster", diff:"medium"}, {text:"Dealing with performance anxiety", diff:"medium"}, {text:"Breaking bad habits", diff:"medium"}, {text:"The secret to consistent timing", diff:"medium"}, {text:"How to record yourself properly", diff:"medium"}, {text:"Setting practice goals that work", diff:"easy"}, {text:"The value of slow practice", diff:"easy"}, {text:"Playing with other musicians", diff:"medium"}, {text:"Building a practice routine", diff:"easy"}, {text:"The most important scale to learn", diff:"easy"}, {text:"Understanding musical phrasing", diff:"hard"}, {text:"How to play along to recordings", diff:"medium"}, {text:"Developing your own style", diff:"hard"}, {text:"The loop pedal trick", diff:"medium"}, {text:"Creating your own arrangements", diff:"hard"}
         ];
-        
         const historyIdeas = [
-            "The origin of old time music",
-            "Why Appalachian music matters",
-            "The story behind these tunes",
-            "How Carter Family shaped guitar"
+            {text:"The origin of old time music", diff:"easy"}, {text:"Why Appalachian music matters", diff:"medium"}, {text:"The story behind these tunes", diff:"medium"}, {text:"How Carter Family shaped guitar", diff:"medium"}, {text:"The history of the banjo", diff:"medium"}, {text:"Delta blues vs Appalachian", diff:"hard"}, {text:"The migration of old time", diff:"hard"}, {text:"Influential old time musicians", diff:"medium"}, {text:"The fiddle's role in American music", diff:"medium"}, {text:"The evolution of the acoustic guitar", diff:"hard"}, {text:"Racing and old time connection", diff:"medium"}, {text:"The folk revival explained", diff:"medium"}, {text:"How recordings shaped the genre", diff:"hard"}, {text:"The story of Carter Family recordings", diff:"medium"}, {text:"Old time in modern popular music", diff:"easy"}
         ];
-        
         const jamIdeas = [
-            "Play along - G major jam",
-            "Follow along - D tune practice",
-            "Jam session in 5...4...3...",
-            "Call and response - try this"
+            {text:"Play along - G major jam", diff:"easy"}, {text:"Follow along - D tune practice", diff:"easy"}, {text:"Jam session in 5...4...3...", diff:"easy"}, {text:"Call and response - try this", diff:"easy"}, {text:"Play along backing track", diff:"medium"}, {text:"Easy jam in A major", diff:"easy"}, {text:"Join me for a slow jam", diff:"easy"}, {text:"Practice the turnaround", diff:"medium"}, {text:"Jam over this chord progression", diff:"medium"}, {text:"Play along with the metronome", diff:"easy"}, {text:"Learn the Nashville number system", diff:"hard"}, {text:"Circle of fifths jam", diff:"hard"}, {text:"12 bar blues jam in G", diff:"easy"}, {text:"Modal jam exploration", diff:"hard"}, {text:"Waltz time practice session", diff:"easy"}
         ];
-        
-        const hooks = [
-            "You need to stop doing this...",
-                    "This one trick changed everything...",
-            "99% of players get this wrong...",
-            "Here's the secret pros don't tell you...",
-            "Wait until you see what happens when..."
+        const calligraphyIdeas = [
+            {text:"Basic stroke techniques", diff:"easy"}, {text:"Copperplate lowercase masterclass", diff:"hard"}, {text:"Flourish tutorial for beginners", diff:"medium"}, {text:"Ink mixing for calligraphy", diff:"medium"}, {text:"Nib selection guide", diff:"easy"}, {text:"Pen holder techniques", diff:"easy"}, {text:"Spacing secrets revealed", diff:"medium"}, {text:"Uppercase letter formation", diff:"medium"}, {text:"The envelope address tutorial", diff:"easy"}, {text:"Flourished signatures guide", diff:"hard"}, {text:"Gothic script basics", diff:"easy"}, {text:"Brush pen techniques", diff:"easy"}, {text:"Modern calligraphy tips", diff:"easy"}, {text:"Pointed pen fundamentals", diff:"medium"}, {text:"Connecting letters smoothly", diff:"medium"}, {text:"Ink flow troubleshooting", diff:"easy"}, {text:"Warped nib fix tutorial", diff:"medium"}, {text:"Custom letter design", diff:"hard"}, {text:"Portfolio piece creation", diff:"hard"}, {text:"Business card calligraphy", diff:"medium"}, {text:"Wedding suite design tips", diff:"medium"}, {text:"Layout and composition", diff:"hard"}, {text:"Supply organization guide", diff:"easy"}, {text:"Commission workflow", diff:"medium"}
         ];
-        
-        // Schedule storage
+        const projectIdeas = [
+            {text:"Build your first guitar", diff:"hard"}, {text:"Guitar setup basics at home", diff:"medium"}, {text:"Change your own strings", diff:"easy"}, {text:"Make a pick guard template", diff:"medium"}, {text:"Fret dressing tutorial", diff:"hard"}, {text:"Simple amp build project", diff:"hard"}, {text:"Build a guitar stand", diff:"easy"}, {text:"Make a practice mute", diff:"easy"}, {text:"Custom knob replacement", diff:"easy"}, {text:"Wire a new pickup", diff:"medium"}, {text:"Bridge intonation adjustment", diff:"medium"}, {text:"Truss rod adjustment guide", diff:"medium"}, {text:"Make a cigar box guitar", diff:"medium"}, {text:"Build a recording booth", diff:"hard"}, {text:"Pedal board wiring", diff:"medium"}, {text:"Cable making tutorial", diff:"easy"}, {text:"Nut slot filing guide", diff:"hard"}, {text:"Polish your frets", diff:"medium"}, {text:"Relpace tuning machines", diff:"easy"}, {text:"Build a mic stand mount", diff:"medium"}, {text:"Acoustic treatment on budget", diff:"easy"}, {text:"DIY slide guitar techniques", diff:"medium"}
+        ];
+        const hooks = ["You need to stop doing this...","This one trick changed everything...","99% of players get this wrong...","Here's the secret pros don't tell you...","Wait until you see what happens when...","This changed my playing forever...","Most people skip this step..."];
         let schedule = JSON.parse(localStorage.getItem('ytSchedule')) || [];
-        
+        let trendingAudio = JSON.parse(localStorage.getItem('trendingAudio')) || [];
         function generateIdea() {
             const category = document.getElementById('category').value;
             let ideas;
-            
             switch(category) {
                 case 'technique': ideas = techniqueIdeas; break;
                 case 'tune': ideas = tuneIdeas; break;
@@ -441,123 +209,96 @@
                 case 'tips': ideas = tipsIdeas; break;
                 case 'history': ideas = historyIdeas; break;
                 case 'jam': ideas = jamIdeas; break;
+                case 'calligraphy': ideas = calligraphyIdeas; break;
+                case 'projects': ideas = projectIdeas; break;
             }
-            
-            const randomIdea = ideas[Math.floor(Math.random() * ideas.length)];
+            const rand = ideas[Math.floor(Math.random() * ideas.length)];
             const hook = hooks[Math.floor(Math.random() * hooks.length)];
-            
-            document.getElementById('ideaText').innerHTML = `<strong>${hook}</strong> ${randomIdea}`;
-            
-            // Add tags
+            const diffClass = rand.diff === 'easy' ? 'diff-easy' : rand.diff === 'medium' ? 'diff-medium' : 'diff-hard';
+            document.getElementById('ideaText').innerHTML = `<strong>${hook}</strong> ${rand.text}<span class="difficulty-tag ${diffClass}">${rand.diff.toUpperCase()}</span>`;
             const tags = ['Shorts', 'Tutorial', 'Quick Tip', 'Play Along', 'Review'];
-            const tagContainer = document.getElementById('ideaTags');
-            tagContainer.innerHTML = tags.map(t => `<span class="tag" onclick="useTag('${t}')">${t}</span>`).join('');
-            
+            document.getElementById('ideaTags').innerHTML = tags.map(t => `<span class="tag" onclick="useTag('${t}')">${t}</span>`).join('');
             updateStats();
         }
-        
         function useTag(tag) {
-            const idea = document.getElementById('ideaText').innerText;
+            const idea = document.getElementById('ideaText').innerText.replace(/EASY|MEDIUM|HARD/g,'').trim();
             document.getElementById('videoTitle').value = idea;
             document.getElementById('videoType').value = tag === 'Quick Tip' || tag === 'Shorts' ? 'short' : 'tutorial';
         }
-        
         function generateScript() {
             const topic = document.getElementById('videoTopic').value;
-            if (!topic) {
-                document.getElementById('scriptText').innerText = 'Please enter a video topic first!';
-                return;
-            }
-            
-            const script = `🎬 HOOK (0-3 sec):
-[Eye-catching visual] "${topic.split('.')[0]} - you need to see this!"
-
-📝 BODY (main content):
-- Start with the most important tip
-- Show 2-3 clear demonstrations
-- [Close-up hands shots - no face needed]
-- Use text overlays to highlight key points
-
-🎯 CTA (final 5 sec):
-"If this helped, LIKE and follow for more old time tips!"
-🔗 Link in bio for lessons
-
-⏱️ Captions: Use CapCut/AutoDub for AI captions
-🎵 Audio: Use trending sounds (check TikTok Trending)`;
-            
+            if (!topic) { document.getElementById('scriptText').innerText = 'Please enter a video topic first!'; return; }
+            const script = `🎬 HOOK (0-3 sec): [Eye-catching visual] "${topic.split('.')[0]} - you need to see this!"
+📝 BODY (main content): Start with the most important tip | Show 2-3 clear demonstrations | [Close-up hands shots - no face needed] | Use text overlays
+🎯 CTA (final 5 sec): "If this helped, LIKE and follow for more!" 🔗 Link in bio
+⏱️ Captions: Use CapCut/AutoDub | 🎵 Audio: Use trending sounds`;
             document.getElementById('scriptText').innerText = script;
         }
-        
         function addToSchedule() {
             const title = document.getElementById('videoTitle').value;
             const type = document.getElementById('videoType').value;
             const date = document.getElementById('targetDate').value;
-            
-            if (!title || !date) {
-                alert('Please enter a title and target date!');
-                return;
-            }
-            
-            schedule.push({
-                title,
-                type,
-                status: 'planned',
-                date,
-                id: Date.now()
-            });
-            
+            if (!title || !date) { alert('Please enter a title and target date!'); return; }
+            schedule.push({title, type, status: 'planned', date, id: Date.now()});
             localStorage.setItem('ytSchedule', JSON.stringify(schedule));
             renderSchedule();
-            
-            // Clear form
             document.getElementById('videoTitle').value = '';
             document.getElementById('targetDate').value = '';
         }
-        
         function updateStatus(id, newStatus) {
             const item = schedule.find(s => s.id === id);
-            if (item) {
-                item.status = newStatus;
-                localStorage.setItem('ytSchedule', JSON.stringify(schedule));
-                renderSchedule();
-            }
+            if (item) { item.status = newStatus; localStorage.setItem('ytSchedule', JSON.stringify(schedule)); renderSchedule(); }
         }
-        
-        function deleteItem(id) {
-            schedule = schedule.filter(s => s.id !== id);
-            localStorage.setItem('ytSchedule', JSON.stringify(schedule));
-            renderSchedule();
-        }
-        
+        function deleteItem(id) { schedule = schedule.filter(s => s.id !== id); localStorage.setItem('ytSchedule', JSON.stringify(schedule)); renderSchedule(); }
         function renderSchedule() {
             const tbody = document.getElementById('scheduleBody');
-            tbody.innerHTML = schedule.map(item => `
-                <tr>
-                    <td>${item.title}</td>
-                    <td>${item.type}</td>
-                    <td>
-                        <select class="status" onchange="updateStatus(${item.id}, this.value)" style="width:auto;padding:4px;">
-                            <option value="planned" ${item.status === 'planned' ? 'selected' : ''}>📝 Planned</option>
-                            <option value="filming" ${item.status === 'filming' ? 'selected' : ''}>🎥 Filming</option>
-                            <option value="editing" ${item.status === 'editing' ? 'selected' : ''}>✂️ Editing</option>
-                            <option value="posted" ${item.status === 'posted' ? 'selected' : ''}>✅ Posted</option>
-                        </select>
-                    </td>
-                    <td>${item.date}</td>
-                </tr>
-            `).join('');
-            
+            tbody.innerHTML = schedule.map(item => `<tr><td>${item.title}</td><td>${item.type}</td><td><select onchange="updateStatus(${item.id}, this.value)" style="width:auto;padding:4px;background:rgba(0,0,0,0.3);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:4px;"><option value="planned" ${item.status==='planned'?'selected':''}>📝 Planned</option><option value="filming" ${item.status==='filming'?'selected':''}>🎥 Filming</option><option value="editing" ${item.status==='editing'?'selected':''}>✂️ Editing</option><option value="posted" ${item.status==='posted'?'selected':''}>✅ Posted</option></select></td><td>${item.date}</td></tr>`).join('');
             updateStats();
         }
-        
         function updateStats() {
             document.getElementById('totalIdeas').innerText = schedule.length;
             document.getElementById('plannedCount').innerText = schedule.filter(s => s.status !== 'posted').length;
             document.getElementById('postedCount').innerText = schedule.filter(s => s.status === 'posted').length;
+            const now = new Date(); const startOfWeek = new Date(now.setDate(now.getDate() - now.getDay())); startOfWeek.setHours(0,0,0,0);
+            document.getElementById('weekCount').innerText = schedule.filter(s => new Date(s.date) >= startOfWeek).length;
         }
-        
-        // Initialize
-        renderSchedule();
+        function exportJSON() {
+            const data = { schedule, trendingAudio, exportDate: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `yt-planner-${new Date().toISOString().split('T')[0]}.json`; a.click();
+        }
+        function importJSON(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const reader = new FileReader(); reader.onload = function(e) {
+                try { const data = JSON.parse(e.target.result); if (data.schedule) { schedule = data.schedule; localStorage.setItem('ytSchedule', JSON.stringify(schedule)); renderSchedule()); } if (data.trendingAudio) { trendingAudio = data.trendingAudio; localStorage.setItem('trendingAudio', JSON.stringify(trendingAudio)); renderAudio(); } alert('Import successful!'); } catch(err) { alert('Invalid JSON file'); }
+            }; reader.readAsText(file); event.target.value = '';
+        }
+        function addAudio() {
+            const name = document.getElementById('audioName').value; const source = document.getElementById('audioSource').value; const date = document.getElementById('audioDate').value;
+            if (!name) { alert('Please enter a sound name'); return; }
+            trendingAudio.push({name, source, date: date || new Date().toISOString().split('T')[0], id: Date.now()});
+            localStorage.setItem('trendingAudio', JSON.stringify(trendingAudio));
+            renderAudio();
+            document.getElementById('audioName').value = ''; document.getElementById('audioSource').value = '';
+        }
+        function renderAudio() { document.getElementById('audioList').innerHTML = trendingAudio.map(a => `<div class="audio-entry"><strong>${a.name}</strong><br><span style="color:#888;font-size:0.8rem">${a.source || 'Unknown source'} | ${a.date}</span></div>`).join('') || '<p style="color:#888">No trending audio tracked yet</p>'; }
+        function openBatchModal() {
+            const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+            document.getElementById('batchInputs').innerHTML = days.map((d,i) => `<div class="batch-day"><h5>${d}</h5><input type="text" class="batch-title" placeholder="Video title for ${d}..."><select class="batch-type" style="margin-top:8px"><option value="short">Short</option><option value="long">Full Video</option><option value="tutorial">Tutorial</option></select></div>`).join('');
+            document.getElementById('batchModal').classList.add('active');
+        }
+        function closeBatchModal() { document.getElementById('batchModal').classList.remove('active'); }
+        function addBatchWeek() {
+            const titles = document.querySelectorAll('.batch-title'); const types = document.querySelectorAll('.batch-type');
+            const today = new Date(); let added = 0;
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(today); d.setDate(today.getDate() + (i - today.getDay() + 1));
+                const title = titles[i].value; if (title) { schedule.push({title, type: types[i].value, status: 'planned', date: d.toISOString().split('T')[0], id: Date.now() + i}); added++; }
+            }
+            if (added > 0) { localStorage.setItem('ytSchedule', JSON.stringify(schedule)); renderSchedule(); closeBatchModal(); alert(`Added ${added} videos to schedule!`); }
+            else alert('Please add at least one video title');
+        }
+        renderSchedule(); renderAudio();
     </script>
 </body>
 </html>
